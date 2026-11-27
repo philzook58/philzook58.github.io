@@ -31,7 +31,7 @@ y = [1,5,4,2] # x and y are same "set" but different lists
 
 def set_eq(a : list, b : list) -> bool:
     return all(x in b for x in a) and all(x in a for x in b)
-    #also return set(a) == set(b) works, but that is almost feels like cheating?
+    #also return set(a) == set(b) works, but that almost feels like cheating?
 
 assert not x is y   # not pointer equal, that's for sure
 assert not x == y   # not structurally equal
@@ -63,7 +63,7 @@ print(sys.getsizeof(fresh), sys.getsizeof(used))  # 64 36952 here
 
 # Thinning Dicts
 
-The [thinning](https://www.philipzucker.com/thin1/) dict is a dictionary wrapper that has even more redundancy in its representation. The main motivation was to model a shadow of type theory's notion of stuckness (as we'll get to next), but I think the thinning dict is self motivating as a nice data structure for representing total maps from a tuple where you expect some of the elements of the tuple to never matter. You should keep those parts of the key factored out.
+The [thinning](https://www.philipzucker.com/thin1/) dict is a `dict` wrapper for which I have added extra redundancy to its representation beyond the stock `dict` for the purposes of data compactness. The main motivation was to model a shadow of type theory's notion of stuckness (as we'll get to next), but I think the thinning dict is self motivating as a nice data structure for representing total maps from a tuple where you expect some of the elements of the tuple to never matter. You should keep those parts of the key factored out.
 
 It's a conceivable optimization to just record which elements of the tuple matter and only store an inner private dict on those pieces. In the best case, this can lead to exponential savings (in the length of the tuple) compared to a dense dict. In the worst case, you are just storing a dense dict with a couple more steps.
 
