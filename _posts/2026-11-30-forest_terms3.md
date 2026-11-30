@@ -3,7 +3,7 @@ title: Atomic Type Theory and Renouncing Forest Terms
 date: 2026-11-30
 ---
 
-An idea I've been interesting in is stripping out the features of type theory to try and finitize them.
+An idea I've been interested in is stripping out the features of type theory to try and finitize them.
 
 One version of this I think is interesting to consider "Atomic Type Theory".
 
