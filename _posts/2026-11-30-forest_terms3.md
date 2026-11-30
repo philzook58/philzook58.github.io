@@ -31,9 +31,9 @@ This is my starting point. Why even have types? It is less to type (on a keyboar
 
 Even here there are some interesting subcategories
 
-- Thinnings <https://www.philipzucker.com/thin1/> which require you to pick the variables in order while possibly skipping some `x,y,z,w |- x,w`. Strictly monotonic maps between finite sets
-- Permutations which require you to pick everything exactly once `x,y,z,w |- y,z,x,w`. Bijections between finite sets
-- Thinning duplications where you have to pick in order but you can pick the same thing multiple times. `x,y,z,w |- x,x,x,w`. Non strict monotonic maps. <https://en.wikipedia.org/wiki/Simplex_category>
+- Thinnings <https://www.philipzucker.com/thin1/> which require you to pick the variables in order while possibly skipping some `x,y,z,w |- x,w` which is represented as `Subst(4, [0,3])`. Strictly monotonic maps between finite sets
+- Permutations which require you to pick everything exactly once `x,y,z,w |- y,z,x,w` which is represented as `Subst(4, [1,2,0,3])`. Bijections between finite sets
+- Thinning duplications where you have to pick in order but you can pick the same thing multiple times. `x,y,z,w |- x,x,x,w` which is represented as `Subst(4, [0,0,0,3])`. Non strict monotonic maps. <https://en.wikipedia.org/wiki/Simplex_category>
 
 This can be represented in a nameless way de bruijn level- way as as simple datatype.
 
