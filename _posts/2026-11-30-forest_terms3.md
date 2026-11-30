@@ -343,6 +343,8 @@ It might be interesting to try and add some terms to this. GATs
 
 FOLDS?
 
+Maybe forest terms still makes sense if you talk about relative telescopes. `G |- ts : D` in the forest term sense is roughly `G,D |- ts : D` in the subsitution / context mapping sense
+
 If we introduce more terms than just var but have careful stratificaiton, we could keep the possible terms and judgements finite. This would be like EPR for types? Effectively Propositional Type Theory?
 
 pavel
