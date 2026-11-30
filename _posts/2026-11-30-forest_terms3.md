@@ -7,9 +7,9 @@ An idea I've been interested in is stripping out the features of type theory to 
 
 One version of this I think is interesting to consider "Atomic Type Theory".
 
-If you really strip out all constructions in your type theory, the only term left that you really can't get rid of is `Var(int)`. A substitution is "merely" picking in some ordering and multiplicity the items in the domain context.
+If you really strip out all constructions in your type theory, the only term left that you really can't get rid of is `Var(int)`. A substitution is "merely" picking in some ordering and multiplicity of the items in the domain context.
 
-There isn't much to it, but that's the point. And it nevertheless had some surprises for me.
+There isn't much to it, but that's the point. And it nevertheless had some surprises for me in regards to how typing the codomain context of a substitution works.
 
 # Substitutions are King
 
@@ -23,11 +23,11 @@ As part of this, you want ot talk about mappings between contexts, aka substitut
 
 I have been thinking in basically untyped or simply typed thinking thus far, assuming the dependent typed version would just be some complexity to layer on.
 
-I think I partially renounce "forest terms", because it led me to think about substitutions in the wrong way. Forest terms made me thing that the codomain context would reference variables coming from the domain context, because that is what a tuple of terms would look like. The `G |- t : A` judgement of a typed term _does_ allow `A` to use variables from `G`
+I think I partially renounce "forest terms", because it led me to think about substitutions in the wrong way. Forest terms made me thing that the codomain context would reference variables coming from the domain context, because that is what a tuple of terms would look like. The `G |- t : A` judgement of a typed term _does_ allow `A` to use variables from `G`. In contrast, a property depenent substitution ought to look more like `x : A, y : B(x), z : C(x,y) |- (t1(x,y,z), t2(x,y,z)) : (w : D, v : E(w))`
 
 # Untyped Atomic Type Theory
 
-This is my starting point. Why even have types? It is less to type (on a keyboard).
+This is my starting point. Why even have types? It is less to type (on a keyboard) to not have them.
 
 Even here there are some interesting subcategories
 
@@ -89,7 +89,7 @@ FinMap.perm([1,0]) @ FinMap.thin([True, False, True])
 
 # Simply Typed Atomic Type Theory
 
-If we want to add simple types it doesn't change much. The context becomes a list of types which here I represent as `str`. A list like `list[str]` is kind of just a slightly richer `int`
+If we want to add simple types it doesn't change much. The context becomes a list of types which here I represent as `Ty = str`. A list like `list[str]` is kind of just a slightly richer `int`.
 
 ```python
 type Ty = str
