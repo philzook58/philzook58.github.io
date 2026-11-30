@@ -347,6 +347,10 @@ Maybe forest terms still makes sense if you talk about relative telescopes. `G |
 
 If we introduce more terms than just var but have careful stratificaiton, we could keep the possible terms and judgements finite. This would be like EPR for types? Effectively Propositional Type Theory?
 
+You can enumerate all codomain contexts in the above cases. Kind of interesting.
+
+Substitutions kind of correspond to homomorphisms between the dpeendency graphs of the domain and codomain
+
 pavel
 
 <https://pavpanchekha.com/blog/against-recursion.html>
