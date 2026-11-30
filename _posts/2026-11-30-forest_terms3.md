@@ -23,7 +23,7 @@ As part of this, you want ot talk about mappings between contexts, aka substitut
 
 I have been thinking in basically untyped or simply typed thinking thus far, assuming the dependent typed version would just be some complexity to layer on.
 
-I think I partially renounce "forest terms", because it led me to think about substitutions in the wrong way. Forest terms made me thing that the codomain context would reference variables coming from the domain context, because that is what a tuple of terms would look like. The `G |- t : A` judgement of a typed term _does_ allow `A` to use variables from `G`. In contrast, a property depenent substitution ought to look more like `x : A, y : B(x), z : C(x,y) |- (t1(x,y,z), t2(x,y,z)) : (w : D, v : E(w))`
+I think I partially renounce "forest terms", because it led me to think about substitutions in the wrong way. Forest terms made me thing that the codomain context would reference variables coming from the domain context, because that is what a tuple of terms would look like. The `G |- t : A` judgement of a typed term _does_ allow `A` to use variables from `G`. In contrast, a property dependent substitution ought to look more like `x : A, y : B(x), z : C(x,y) |- (t1(x,y,z), t2(x,y,z)) : (w : D, v : E(w))`
 
 # Untyped Atomic Type Theory
 
@@ -340,6 +340,8 @@ assert lift(Subst([Nat,Unit], [0], [Nat]), Ty([Nat], Bool)) == Subst([Nat,Unit,B
 Another direction that is really interesting is mixed prefix unification substitutions. We alternative between blocks of metavars and rigid/object vars. Rigid vars can be thinned but not instantiated. Metavariables can only be instantited to metas or rigids that are earlier in the context.
 
 It might be interesting to try and add some terms to this. GATs
+
+My assertions don't catch all ill formed Substitutions just violations of basic structural dependency properties. There should also be a notion of signature for type constructors. 
 
 FOLDS?
 
