@@ -1,5 +1,5 @@
 ---
-title: Unification Under Mixed Prefix with Ordered Rigid and MetaVars
+title: Unification Under Mixed Prefix with Ordered Rigid and Meta Vars
 date : 2026-12-11
 ---
 
