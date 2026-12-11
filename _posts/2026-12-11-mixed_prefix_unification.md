@@ -278,6 +278,10 @@ Miller and Nadathur book chapter 4.4
 
 <https://www.lix.polytechnique.fr/~dale/papers/jsc92.pdf> Unification Under a Mixed Prefix DALE MILLER
 
+What about treating rigidvars as basically constants and just pruning ill scoped solutions at the very end using `wellscoped`? You can also hack in using the occurs check by adding metavars as parameters to object vars and treating the object vars as symbols.
+
+I mean that sounds super simple so I should've done that first?
+
 # LetVars and Context ~ Substitution
 
 Another kind of variable I've been thinking about lately is letvars. These are variables that are basically let bound, so you know exactly what they are. I do think we don't pay enough attention to `let` and definitions. They are more interesting, prettier, and better behaved than lambda. Lambda sucks ass.
