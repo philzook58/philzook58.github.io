@@ -280,7 +280,31 @@ Miller and Nadathur book chapter 4.4
 
 What about treating rigidvars as basically constants and just pruning ill scoped solutions at the very end using `wellscoped`? You can also hack in using the occurs check by adding metavars as parameters to object vars and treating the object vars as symbols.
 
-I mean that sounds super simple so I should've done that first?
+I mean that sounds super simple so I should've done that first? But you also want it to prune the capabilities as necessary. So the well scoping check of a subsitution should emit a new context or mutate the allowed rigids somehow.
+
+Some references call "strengthening" = pruning.
+Cody said it's weakening. It's kind of exchange-y also.
+
+`?x : [a,b,c |- T]` The rigids a variable is allowed to have is part of it's type? `?x = wk_a(?x1)` is the move we're making when ?x loses the ability to talk about `a`? This is contextual type theory stuff? Pientka
+
+Hmm. `[a,b,c]` is type like in the sense it tells you that `?x : Tms({a,b,c})` the set of terms with those rigids. If you explicitly depende typify the thing, you could push all meta to the right `Gamma; M |- ` 
+
+```python
+class MetaVar:
+    name : str
+    rigids : set[RigidVar]
+```
+
+Levels. All variables get intger levels and metavars can only be solved to lower levels.
+
+```python
+class RigidVar:
+    name : str
+    level : int
+class MetaVar:
+    name : str
+    level : int
+```
 
 # LetVars and Context ~ Substitution
 
@@ -545,6 +569,8 @@ Something that surprised me implementing this is that it is a bit more elegant t
 
 But I didn't like some weird cases dependency on equation ordering.
 Hmm.
+
+chatgpt made the following suggestion blocked critical pairs unification rule `{x = t, x := s} --> {x := t, t = s}` could make progress even if everything is blocked. Is that enough?
 
 ```python
 from dataclasses import dataclass
