@@ -5,10 +5,14 @@ date: 2026-12-22
 
 A protund tradition. Another TRIUMPH.
 
+
 <iframe width="315" height="560"
-  src="https://youtube.com/watch?v=pR46858bSyw"
-  title="Short clip" allow="autoplay; encrypted-media" allowfullscreen>
+  src="https://www.youtube.com/embed/pR46858bSyw"
+  title="Short clip"
+  allow="autoplay; encrypted-media"
+  allowfullscreen>
 </iframe>
+
 
 <https://youtube.com/shorts/pR46858bSyw?si=xTelIKtkMf1CIC17>
 
